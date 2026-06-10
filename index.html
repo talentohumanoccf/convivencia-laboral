@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual de Convivencia 1-OD-117 - Comfamiliar Risaralda (Actualizado 2026)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        
+        .progress-bar { transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        
+        .fade-in { animation: fadeIn 0.5s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .gradient-blue { background: linear-gradient(135deg, #002D56 0%, #005596 100%); }
+        
+        .legal-card { border-left-width: 6px; border-left-color: #005596; }
+        
+        /* Barra de desplazamiento personalizada */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #005596; border-radius: 10px; }
+
+        /* Estilización de acordeones */
+        details summary { list-style: none; outline: none; }
+        details summary::-webkit-details-marker { display: none; }
+        details[open] summary .chevron-icon { transform: rotate(180deg); }
+        .chevron-icon { transition: transform 0.3s ease; }
+
+        /* Clase personalizada para colapsar la barra móvil de forma elegante */
+        .mobile-nav-collapsed {
+            transform: translateY(calc(100% - 14px)) !important;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+    <!-- PANTALLA DE BIENVENIDA -->
+    <section id="hero" class="min-h-screen flex items-center justify-center gradient-blue text-white p-6 relative overflow-hidden">
+        <div class="max-w-4xl text-center space-y-10 fade-in z-10">
+            <div class="flex justify-center mb-2">
+                <!-- Logotipo de Comfamiliar en Contenedor Oscuro de Contraste para Logo Blanco -->
+                <div class="bg-blue-950/90 border border-white/20 p-6 rounded-3xl shadow-2xl inline-block hover:scale-105 transition-all duration-300">
+                    <img src="https://i.imgur.com/yyI6FWO.png" alt="Logo Comfamiliar" class="h-24 w-auto object-contain" onerror="this.onerror=null; this.src='https://placehold.co/150x80/005596/white?text=Comfamiliar';">
+                </div>
+            </div>
+            <div class="space-y-3">
+                <span class="bg-white/20 px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase">CÓDIGO: 1-OD-117 | ACTUALIZADO JUNIO 2026</span>
+                <h1 class="text-5xl md:text-7xl font-black tracking-tighter leading-none">
+                    CULTURA DE <br><span class="text-sky-300 font-extrabold">CONVIVENCIA LABORAL</span>
+                </h1>
+            </div>
+            <p class="text-lg md:text-xl opacity-90 font-light max-w-3xl mx-auto leading-relaxed">
+                Reglamento Interno de <strong>Comfamiliar Risaralda</strong> para la prevención, mitigación y resolución de situaciones de acoso, armonizado con las directrices vigentes de Seguridad y Salud en el Trabajo (SG-SST).
+            </p>
+            <button onclick="startJourney()" class="bg-white text-blue-900 px-12 py-5 rounded-2xl font-black text-xl hover:scale-105 transition-all shadow-2xl flex items-center justify-center gap-3 mx-auto">
+                Iniciar Ruta Inmersiva <i data-lucide="compass"></i>
+            </button>
+        </div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl"></div>
+    </section>
+
+    <!-- CONTENEDOR PRINCIPAL DEL VIAJE -->
+    <main id="journey-container" class="hidden flex-col min-h-screen">
+        <!-- Header de Navegación -->
+        <header class="bg-white/95 backdrop-blur-md sticky top-0 z-[100] border-b p-4 shadow-sm">
+            <div class="max-w-6xl mx-auto flex items-center justify-between gap-6">
+                <div class="flex items-center gap-4 cursor-pointer" onclick="showStation(1)">
+                    <!-- Contenedor azul para hacer visible el logotipo blanco en el header claro -->
+                    <div class="bg-blue-900 p-2.5 rounded-2xl flex items-center justify-center shadow-inner">
+                        <img src="https://i.imgur.com/yyI6FWO.png" alt="Logo Comfamiliar" class="h-10 w-auto object-contain" onerror="this.onerror=null; this.src='https://placehold.co/100x50/005596/white?text=Comfamiliar';">
+                    </div>
+                    <div class="hidden md:block">
+                        <span class="font-black text-blue-900 text-sm block leading-none">Comfamiliar</span>
+                        <span class="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Risaralda 2026</span>
+                    </div>
+                </div>
+                <div class="flex-1 flex flex-col items-center gap-1">
+                    <div class="w-full max-w-md bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                        <div id="progress-indicator" class="progress-bar bg-blue-700 h-full w-[0%]"></div>
+                    </div>
+                    <div id="step-label" class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Estación 1 / 6</div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="location.reload()" class="p-2 hover:bg-slate-100 rounded-lg transition-colors" title="Reiniciar">
+                        <i data-lucide="refresh-cw" class="w-5 h-5 text-slate-400"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Área de Contenido -->
+        <div class="max-w-5xl mx-auto w-full p-6 mt-8 pb-48">
+            
+            <!-- Estación 1: Marco de Referencia y Objetivos -->
+            <section id="station-1" class="station fade-in space-y-10">
+                <div class="bg-white p-8 md:p-12 rounded-[2.5rem] shadow-2xl space-y-10 border border-slate-100">
+                    <div class="space-y-4">
+                        <h2 class="text-4xl font-black text-blue-900 tracking-tight">1. Fundamentos & Alcance</h2>
+                        <p class="text-slate-500 font-medium">Cumplimiento del marco normativo colombiano aplicable en 2026.</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="legal-card bg-slate-50 p-6 rounded-2xl space-y-4 shadow-sm">
+                            <h4 class="font-black text-blue-800 flex items-center gap-2 uppercase text-xs tracking-widest"><i data-lucide="book" class="w-4 h-4"></i> Marco Legal de Referencia (Punto 1)</h4>
+                            <p class="text-xs text-slate-500 font-medium">Fundamentado en las directrices del Ministerio del Trabajo de Colombia y la normatividad interna:</p>
+                            <ul class="text-xs font-semibold text-slate-600 space-y-2">
+                                <li>• <strong>Ley 1010 de 2006:</strong> Medidas de prevención del acoso laboral.</li>
+                                <li>• <strong>Resolución 3461 de 2025:</strong> Regulación actual de los Comités de Convivencia Laboral (Deroga Resoluciones 652 y 1356 de 2012).</li>
+                                <li>• <strong>Ley 2466 de 2025:</strong> Ampliación del alcance de protección de convivencia a contratistas, pasantes y terceros.</li>
+                                <li>• <strong>Decreto 1072 de 2015:</strong> Integración del Manual con el SG-SST de Comfamiliar.</li>
+                                <li>• <strong>Constitución Política:</strong> Artículos 1, 25 y 53 (Trabajo en condiciones dignas y justas).</li>
+                            </ul>
+                        </div>
+                        <div class="legal-card bg-blue-50 p-6 rounded-2xl space-y-4 border-l-blue-400 shadow-sm">
+                            <h4 class="font-black text-blue-800 flex items-center gap-2 uppercase text-xs tracking-widest"><i data-lucide="target" class="w-4 h-4"></i> Objetivos del Manual (Punto 2)</h4>
+                            <p class="text-sm text-slate-700 leading-relaxed font-medium">
+                                El presente manual de Convivencia Laboral tiene por objeto prevenir, corregir, mitigar y educar sobre las situaciones constitutivas de acoso laboral, promoviendo relaciones sociales positivas, diálogo respetuoso y un clima organizacional óptimo que respalde la dignidad de las personas en el trabajo.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Punto 3: Principios Rectores -->
+                    <div class="space-y-4">
+                        <h4 class="font-black text-slate-800 uppercase text-xs tracking-widest text-center">Principios Rectores de Actuación (Punto 3)</h4>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            <div class="p-4 bg-white border border-slate-200 rounded-xl text-center shadow-sm">
+                                <h5 class="font-bold text-xs text-blue-800 mb-1">Dignidad Humana</h5>
+                                <p class="text-[10px] text-slate-500">Respeto por el recurso más valioso de la Caja: su talento humano.</p>
+                            </div>
+                            <div class="p-4 bg-white border border-slate-200 rounded-xl text-center shadow-sm">
+                                <h5 class="font-bold text-xs text-blue-800 mb-1">Confidencialidad</h5>
+                                <p class="text-[10px] text-slate-500">Reserva estricta en el manejo de casos, quejas e información.</p>
+                            </div>
+                            <div class="p-4 bg-white border border-slate-200 rounded-xl text-center shadow-sm">
+                                <h5 class="font-bold text-xs text-blue-800 mb-1">No Discriminación</h5>
+                                <p class="text-[10px] text-slate-500">Igualdad de trato y reducción de brechas de género en la Corporación.</p>
+                            </div>
+                            <div class="p-4 bg-white border border-slate-200 rounded-xl text-center shadow-sm">
+                                <h5 class="font-bold text-xs text-blue-800 mb-1">Imparcialidad</h5>
+                                <p class="text-[10px] text-slate-500">Trato equitativo, justo y libre de sesgos para las partes.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="nextStation(2)" class="w-full bg-blue-800 text-white py-5 rounded-[2rem] font-black text-xl hover:bg-blue-900 shadow-xl flex items-center justify-center gap-3 transition-all">Siguiente: Límites y Modalidades <i data-lucide="arrow-right"></i></button>
+            </section>
+
+            <!-- Estación 2: El Límite del Acoso (Puntos 4, 5, 6 del Reglamento) -->
+            <section id="station-2" class="station hidden fade-in space-y-10">
+                <div class="bg-white p-8 md:p-12 rounded-[2.5rem] shadow-2xl border border-slate-100 space-y-10">
+                    <h2 class="text-4xl font-black text-slate-800">2. Definición, Modalidades y Excepciones</h2>
+
+                    <!-- Punto 4: Definición de Acoso -->
+                    <div class="bg-red-900 text-white p-8 rounded-3xl relative overflow-hidden shadow-xl">
+                        <h4 class="text-[10px] font-black uppercase tracking-[0.2em] mb-4 opacity-70">Definición Oficial (Ley 1010)</h4>
+                        <p class="text-lg md:text-2xl font-light italic leading-relaxed">
+                            "Toda conducta <strong>persistente y demostrable</strong>, ejercida sobre un empleado, trabajador por parte de un empleador, un jefe o superior jerárquico inmediato o mediato, un compañero de trabajo o un subalterno, encaminada a infundir miedo, intimidación, terror y angustia, a causar perjuicio laboral, generar desmotivación en el trabajo, o inducir la renuncia del mismo."
+                        </p>
+                    </div>
+
+                    <!-- Punto 5: Modalidades del Reglamento (Expandibles) -->
+                    <div class="space-y-4">
+                        <h4 class="font-black text-slate-800 uppercase text-xs tracking-widest text-red-700">Modalidades de Acoso Laboral (Haga clic para expandir)</h4>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <details class="group bg-slate-50 border rounded-2xl transition-all shadow-sm">
+                                <summary class="p-4 flex justify-between items-center cursor-pointer font-bold text-sm text-slate-700">
+                                    <span class="flex items-center gap-3"><i data-lucide="alert-circle" class="text-red-500 w-4 h-4"></i> Maltrato Laboral</span>
+                                    <i data-lucide="chevron-down" class="chevron-icon w-4 h-4 text-slate-400"></i>
+                                </summary>
+                                <div class="px-4 pb-4 text-xs text-slate-600 leading-relaxed border-t pt-3 mt-1 bg-white">
+                                    Todo acto de violencia contra la integridad física o moral, la libertad física o sexual y los bienes de quien se desempeñe como empleado o trabajador; toda expresión verbal injuriosa o ultrajante que lesione la integridad moral, los derechos a la intimidad y al buen nombre de quienes participen en una relación laboral.
+                                </div>
+                            </details>
+
+                            <details class="group bg-slate-50 border rounded-2xl transition-all shadow-sm">
+                                <summary class="p-4 flex justify-between items-center cursor-pointer font-bold text-sm text-slate-700">
+                                    <span class="flex items-center gap-3"><i data-lucide="alert-circle" class="text-red-500 w-4 h-4"></i> Persecución Laboral</span>
+                                    <i data-lucide="chevron-down" class="chevron-icon w-4 h-4 text-slate-400"></i>
+                                </summary>
+                                <div class="px-4 pb-4 text-xs text-slate-600 leading-relaxed border-t pt-3 mt-1 bg-white">
+                                    Toda conducta cuyas características de reiteración o evidente arbitrariedad permitan inferir el propósito de inducir la renuncia del empleado o trabajador, mediante la descalificación, la carga excesiva de trabajo y cambios permanentes de horario que puedan producir desmotivación.
+                                </div>
+                            </details>
+
+                            <details class="group bg-slate-50 border rounded-2xl transition-all shadow-sm">
+                                <summary class="p-4 flex justify-between items-center cursor-pointer font-bold text-sm text-slate-700">
+                                    <span class="flex items-center gap-3"><i data-lucide="alert-circle" class="text-red-500 w-4 h-4"></i> Discriminación Laboral</span>
+                                    <i data-lucide="chevron-down" class="chevron-icon w-4 h-4 text-slate-400"></i>
+                                </summary>
+                                <div class="px-4 pb-4 text-xs text-slate-600 leading-relaxed border-t pt-3 mt-1 bg-white">
+                                    Todo trato diferenciado por razones de raza, género, origen familiar o nacional, credo religioso, preferencia política o situación social, o que carezca de toda razonabilidad desde el punto de vista laboral.
+                                </div>
+                            </details>
+
+                            <details class="group bg-slate-50 border rounded-2xl transition-all shadow-sm">
+                                <summary class="p-4 flex justify-between items-center cursor-pointer font-bold text-sm text-slate-700">
+                                    <span class="flex items-center gap-3"><i data-lucide="alert-circle" class="text-red-500 w-4 h-4"></i> Entorpecimiento Laboral</span>
+                                    <i data-lucide="chevron-down" class="chevron-icon w-4 h-4 text-slate-400"></i>
+                                </summary>
+                                <div class="px-4 pb-4 text-xs text-slate-600 leading-relaxed border-t pt-3 mt-1 bg-white">
+                                    Toda acción tendiente a obstaculizar el cumplimiento de la labor o hacerla más gravosa o retardarla con perjuicio para el trabajador o empleado. Incluye la ocultación de insumos, documentos o instrumentos para la labor, o el ocultamiento de correspondencia o mensajes electrónicos.
+                                </div>
+                            </details>
+
+                            <details class="group bg-slate-50 border rounded-2xl transition-all shadow-sm">
+                                <summary class="p-4 flex justify-between items-center cursor-pointer font-bold text-sm text-slate-700">
+                                    <span class="flex items-center gap-3"><i data-lucide="alert-circle" class="text-red-500 w-4 h-4"></i> Inequidad Laboral</span>
+                                    <i data-lucide="chevron-down" class="chevron-icon w-4 h-4 text-slate-400"></i>
+                                </summary>
+                                <div class="px-4 pb-4 text-xs text-slate-600 leading-relaxed border-t pt-3 mt-1 bg-white">
+                                    Asignación de funciones a menosprecio del trabajador, rebajando de forma arbitraria su nivel de responsabilidad laboral.
+                                </div>
+                            </details>
+
+                            <details class="group bg-slate-50 border rounded-2xl transition-all shadow-sm">
+                                <summary class="p-4 flex justify-between items-center cursor-pointer font-bold text-sm text-slate-700">
+                                    <span class="flex items-center gap-3"><i data-lucide="alert-circle" class="text-red-500 w-4 h-4"></i> Desprotección Laboral</span>
+                                    <i data-lucide="chevron-down" class="chevron-icon w-4 h-4 text-slate-400"></i>
+                                </summary>
+                                <div class="px-4 pb-4 text-xs text-slate-600 leading-relaxed border-t pt-3 mt-1 bg-white">
+                                    Toda conducta tendiente a poner en riesgo la integridad y la seguridad del trabajador mediante órdenes o asignación de funciones sin el cumplimiento de los requisitos mínimos de protección y seguridad para el trabajador.
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+
+                    <!-- Punto 6: Conductas que NO son acoso -->
+                    <div class="bg-green-50 p-8 rounded-3xl border border-green-200">
+                        <h4 class="font-black text-green-800 mb-4 flex items-center gap-2"><i data-lucide="check-circle" class="w-5 h-5"></i> Excepciones: Conductas que NO constituyen acoso (Punto 6)</h4>
+                        <div class="grid md:grid-cols-2 gap-4 text-xs font-medium text-green-900/80 leading-relaxed">
+                            <p>• Los actos destinados a ejercer la potestad disciplinaria legítima de los superiores jerárquicos sobre sus subalternos.</p>
+                            <p>• Circulares, oficios o memorandos técnicos destinados a solicitar exigencias técnicas o mejorar la eficiencia laboral.</p>
+                            <p>• Evaluaciones de desempeño objetivas fundamentadas en indicadores de rendimiento de la institución.</p>
+                            <p>• Solicitud de cumplir deberes extras de colaboración en emergencias o contingencias en la operación de la empresa.</p>
+                            <p>• Actuaciones administrativas o gestiones legítimas encaminadas a dar por terminado el contrato de trabajo con causa legal.</p>
+                            <p>• Exigencias de cumplir con los deberes y reglamentos internos (CST art. 55-57, 59 y 60).</p>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="nextStation(3)" class="w-full bg-blue-800 text-white py-5 rounded-[2rem] font-black text-xl hover:bg-blue-900 shadow-xl flex items-center justify-center gap-3 transition-all">Siguiente: Normas de Convivencia y SST <i data-lucide="arrow-right"></i></button>
+            </section>
+
+            <!-- Estación 3: Normas de Convivencia, Derechos y SST (Puntos 7, 10, 12, 13) -->
+            <section id="station-3" class="station hidden fade-in space-y-10">
+                <div class="bg-white p-8 md:p-12 rounded-[2.5rem] shadow-2xl space-y-12">
+                    <h2 class="text-4xl font-black text-slate-800">3. Normas de Convivencia y Bienestar</h2>
+
+                    <div class="grid md:grid-cols-2 gap-8 text-left">
+                        <div class="bg-blue-800 text-white p-8 rounded-[2rem] space-y-4 shadow-xl">
+                            <h3 class="text-xl font-bold flex items-center gap-2"><i data-lucide="user-check"></i> Derechos del Colaborador (Punto 7)</h3>
+                            <ul class="space-y-3 text-xs opacity-90 leading-relaxed">
+                                <li>• Ser tratados con absoluto respeto y dignidad por todos los niveles organizacionales.</li>
+                                <li>• Desarrollar sus labores en un entorno seguro y libre de riesgos psicosociales o estrés.</li>
+                                <li>• Presentar quejas ante el CCL sin temor a represalias de ningún tipo y con reserva de identidad.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-slate-50 p-8 rounded-[2rem] space-y-4 border border-slate-150">
+                            <h3 class="text-xl font-bold text-slate-800 flex items-center gap-2"><i data-lucide="book-open"></i> Deberes del Colaborador (Punto 7)</h3>
+                            <ul class="space-y-3 text-xs text-slate-600 leading-relaxed">
+                                <li>• Fomentar un trato empático, cordial, utilizando normas de educación como saludar y despedirse.</li>
+                                <li>• Participar proactivamente en actividades, talleres y capacitaciones programadas por la Caja.</li>
+                                <li>• Custodiar el buen nombre, la privacidad personal y evitar patrocinar chismes o rumores.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- 9 Normas de Convivencia del Reglamento PDF -->
+                    <div class="space-y-6 pt-6 border-t border-slate-100">
+                        <h4 class="font-black text-slate-800 uppercase text-xs tracking-widest text-center">9 Normas Clave de Convivencia (Reglamento Interno Código 1-OD-117)</h4>
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="p-5 bg-slate-50 border rounded-2xl text-xs space-y-2 shadow-sm">
+                                <h5 class="font-black text-blue-900">1. Trabajo Solidario y Colaboración</h5>
+                                <p class="text-slate-500">Cooperar activamente con las áreas de trabajo, facilitando el trabajo en equipo y atendiendo tareas que incidan en otros compañeros.</p>
+                            </div>
+                            <div class="p-5 bg-slate-50 border rounded-2xl text-xs space-y-2 shadow-sm">
+                                <h5 class="font-black text-blue-900">2. Coherencia e Integridad</h5>
+                                <p class="text-slate-500">Predicar con el ejemplo, asumir responsabilidades derivadas de nuestros actos con honestidad, transparencia y coherencia.</p>
+                            </div>
+                            <div class="p-5 bg-slate-50 border rounded-2xl text-xs space-y-2 shadow-sm">
+                                <h5 class="font-black text-blue-900">3. Valoración y Respeto</h5>
+                                <p class="text-slate-500">Valorar las diferencias individuales y culturales. Tratar a todo el personal con respeto y asertividad sin distinción alguna.</p>
+                            </div>
+                            <div class="p-5 bg-slate-50 border rounded-2xl text-xs space-y-2 shadow-sm">
+                                <h5 class="font-black text-blue-900">4. Comunicación Abierta y Asertiva</h5>
+                                <p class="text-slate-500">Manejar de forma confidencial y responsable la información, expresando ideas con respeto, oportunidad y claridad técnica.</p>
+                            </div>
+                            <div class="p-5 bg-slate-50 border rounded-2xl text-xs space-y-2 shadow-sm">
+                                <h5 class="font-black text-blue-900">5. Crítica y Autocrítica Constructiva</h5>
+                                <p class="text-slate-500">Evitar la crítica destructiva o el desprestigio. Buscar alcanzar acuerdos satisfactorios privilegiando el diálogo constructivo.</p>
+                            </div>
+                            <div class="p-5 bg-slate-50 border rounded-2xl text-xs space-y-2 shadow-sm">
+                                <h5 class="font-black text-blue-900">6. Privacidad y Reserva Personal</h5>
+                                <p class="text-slate-500">No patrocinar el chisme y el rumor. Respetar la vida privada de los compañeros y soportar decisiones en hechos y datos reales.</p>
+                            </div>
+                            <div class="p-5 bg-slate-50 border rounded-2xl text-xs space-y-2 shadow-sm">
+                                <h5 class="font-black text-blue-900">7. Ambiente de Trabajo Agradable</h5>
+                                <p class="text-slate-500">Saludar amablemente, dar las gracias y pedir el favor. No tolerar actos de agresión física, insultos o represalias.</p>
+                            </div>
+                            <div class="p-5 bg-slate-50 border rounded-2xl text-xs space-y-2 shadow-sm">
+                                <h5 class="font-black text-blue-900">8. Reconocimiento de Logros</h5>
+                                <p class="text-slate-500">No apropiarse de logros ajenos. Destacar fortalezas, delegar responsabilidades y valorar el valor agregado del equipo.</p>
+                            </div>
+                            <div class="p-5 bg-slate-50 border rounded-2xl text-xs space-y-2 shadow-sm">
+                                <h5 class="font-black text-blue-900">9. Uso Responsable de Zonas Comunes</h5>
+                                <p class="text-slate-500">Garantizar que los comedores, baños y puestos compartidos permanezcan limpios y ordenados. 100% libre de humo.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ley 2101 / 44 horas semanales de 2026 -->
+                    <div class="p-6 bg-sky-50 rounded-2xl border border-sky-100 flex gap-4 text-left items-start shadow-sm">
+                        <i data-lucide="clock" class="text-sky-700 w-8 h-8 mt-1 shrink-0"></i>
+                        <div>
+                            <h5 class="font-black text-sky-900 text-sm">Transición de Jornada Laboral & Desconexión (Año 2026)</h5>
+                            <p class="text-xs text-sky-800 leading-relaxed mt-1">
+                                En cumplimiento de la <strong>Ley 2101 de 2021</strong>, la jornada ordinaria laboral en Colombia se encuentra establecida en un límite de <strong>44 horas semanales</strong>, proyectando la transición definitiva a las <strong>42 horas semanales</strong> que entrará en vigencia a partir de julio de este año 2026. Comfamiliar Risaralda promueve el derecho a la desconexión fuera de estos límites horarios para prevenir el estrés y conductas de perjuicio laboral por sobrecarga.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="nextStation(4)" class="w-full bg-blue-800 text-white py-5 rounded-[2rem] font-black text-xl hover:bg-blue-900 shadow-xl flex items-center justify-center gap-3 transition-all">Siguiente: Comité de Convivencia (CCL) <i data-lucide="arrow-right"></i></button>
+            </section>
+
+            <!-- Estación 4: Comité de Convivencia, Composición y Causales de Retiro (Punto 8 del PDF) -->
+            <section id="station-4" class="station hidden fade-in space-y-10">
+                <div class="bg-white p-8 md:p-12 rounded-[2.5rem] shadow-2xl space-y-12">
+                    <h2 class="text-4xl font-black text-slate-800">4. Estructura y Funcionamiento del CCL</h2>
+
+                    <div class="grid md:grid-cols-2 gap-8 text-left">
+                        <div class="space-y-6">
+                            <div class="legal-card bg-slate-50 p-6 rounded-2xl space-y-3 shadow-sm">
+                                <h4 class="font-black text-slate-800 uppercase text-xs tracking-widest border-b pb-2">Composición del Comité</h4>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    Constituido de manera paritaria por <strong>cuatro (4) miembros principales</strong> (dos representantes elegidos por el empleador y dos elegidos de manera popular por los trabajadores) con sus respectivos suplentes, garantizando imparcialidad, reserva, confidencialidad y serenidad en su gestión por un período de <strong>dos (2) años</strong>.
+                                </p>
+                            </div>
+                            <div class="p-6 bg-red-50 border border-red-100 text-red-900 text-xs rounded-2xl space-y-2 shadow-sm">
+                                <h4 class="font-black uppercase text-[10px] tracking-wider flex items-center gap-2"><i data-lucide="alert-triangle"></i> Causales de Retiro de un Miembro (Sección 5.2.7)</h4>
+                                <p>• Terminación del contrato de trabajo por un término mayor a 20 días hábiles.</p>
+                                <p>• Sanción disciplinaria por falta grave como trabajador de la Caja.</p>
+                                <p>• Violación del deber de confidencialidad como Miembro del Comité.</p>
+                                <p>• Faltar a más de tres (3) reuniones consecutivas sin justificación válida.</p>
+                            </div>
+                        </div>
+
+                        <!-- Roles de Presidente y Secretario del PDF -->
+                        <div class="space-y-4">
+                            <h4 class="font-black text-slate-800 uppercase text-xs tracking-widest pl-4 border-l-4 border-blue-600">Funciones de Roles Internos (Sección 5.2.3)</h4>
+                            <div class="space-y-3">
+                                <div class="p-4 bg-white border rounded-xl shadow-sm space-y-1">
+                                    <h5 class="font-bold text-xs text-blue-900">Presidente de Comité</h5>
+                                    <p class="text-[11px] text-slate-500">Convocar a los miembros a sesiones ordinarias y extraordinarias (mínimo una vez al mes según Resolución 3461 de 2025), presidir y orientar las reuniones, tramitar recomendaciones aprobadas ante la Dirección Administrativa y gestionar recursos.</p>
+                                </div>
+                                <div class="p-4 bg-white border rounded-xl shadow-sm space-y-1">
+                                    <h5 class="font-bold text-xs text-blue-900">Secretario del Comité</h5>
+                                    <p class="text-[11px] text-slate-500">Recibir y dar trámite a las quejas por escrito (a través de cclaboral@comfamiliar.com), citar a las partes interesadas, custodiar el archivo confidencial físico o digital del Comité, elaborar actas de las reuniones y presentar informes trimestrales de gestión.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Apoyo interdisciplinario del PDF -->
+                    <div class="p-6 bg-blue-50 rounded-2xl border border-blue-100 flex gap-4 text-left items-start shadow-sm">
+                        <i data-lucide="help-circle" class="text-blue-700 w-8 h-8 mt-1 shrink-0"></i>
+                        <div>
+                            <h5 class="font-black text-blue-900 text-sm">Apoyo Interdisciplinario & Apoyo del Comité</h5>
+                            <p class="text-xs text-slate-600 leading-relaxed mt-1">
+                                Para efectos del correcto cumplimiento de sus funciones, el Comité de Convivencia Laboral de Comfamiliar Risaralda podrá solicitar el apoyo técnico y profesional de las áreas de Gestión Humana, Seguridad y Salud en el Trabajo o asesoría externa, garantizando en todo caso la confidencialidad de los temas tratados mediante la suscripción de las actas correspondientes.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="nextStation(5)" class="w-full bg-blue-800 text-white py-5 rounded-[2rem] font-black text-xl hover:bg-blue-900 shadow-xl flex items-center justify-center gap-3 transition-all">Siguiente: Ruta de Reclamación <i data-lucide="arrow-right"></i></button>
+            </section>
+
+            <!-- Estación 5: Ruta de Reclamación y Tiempos del PDF (Punto 9 del PDF) -->
+            <section id="station-5" class="station hidden fade-in space-y-10">
+                <div class="bg-white p-8 md:p-12 rounded-[2.5rem] shadow-2xl border border-slate-100 space-y-12">
+                    <div class="text-center space-y-3">
+                        <h2 class="text-4xl font-black text-slate-800">5. Ruta Oficial de Trámite de Quejas</h2>
+                        <p class="text-slate-500 font-medium max-w-xl mx-auto">Procedimiento oficial de resolución pacífica y confidencial (Código 1-OD-117).</p>
+                    </div>
+
+                    <!-- Flujo del procedimiento y Tiempos Oficiales del PDF -->
+                    <div class="relative pl-6 md:pl-0 space-y-8">
+                        <div class="absolute left-6 md:left-1/2 top-0 bottom-0 w-1 bg-slate-100 -translate-x-1/2 hidden md:block"></div>
+
+                        <!-- Paso 1 -->
+                        <div class="relative flex flex-col md:flex-row gap-8 items-center">
+                            <div class="z-10 bg-blue-800 text-white w-10 h-10 rounded-full flex items-center justify-center font-black shrink-0">1</div>
+                            <div class="bg-slate-50 p-6 rounded-2xl border shadow-sm md:w-[45%] text-left">
+                                <h4 class="font-bold text-blue-900 text-sm">Interposición de Queja</h4>
+                                <p class="text-xs text-slate-500 mt-1">El colaborador radica la queja y pruebas correspondientes por escrito mediante el canal institucional oficial:</p>
+                                <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded text-xs font-bold block w-fit mt-2">cclaboral@comfamiliar.com</span>
+                            </div>
+                            <div class="hidden md:block w-[45%]"></div>
+                        </div>
+
+                        <!-- Paso 2 -->
+                        <div class="relative flex flex-col md:flex-row-reverse gap-8 items-center">
+                            <div class="z-10 bg-blue-800 text-white w-10 h-10 rounded-full flex items-center justify-center font-black shrink-0">2</div>
+                            <div class="bg-slate-50 p-6 rounded-2xl border shadow-sm md:w-[45%] text-left">
+                                <h4 class="font-bold text-blue-900 text-sm">Investigación y Admisión (Máximo 10 días)</h4>
+                                <p class="text-xs text-slate-500 mt-1">El Comité tiene un plazo de hasta <strong>10 días hábiles</strong> a partir de la recepción de la queja escrita para admitir la documentación e iniciar la investigación formal de los hechos.</p>
+                            </div>
+                            <div class="hidden md:block w-[45%]"></div>
+                        </div>
+
+                        <!-- Paso 3 -->
+                        <div class="relative flex flex-col md:flex-row gap-8 items-center">
+                            <div class="z-10 bg-blue-800 text-white w-10 h-10 rounded-full flex items-center justify-center font-black shrink-0">3</div>
+                            <div class="bg-slate-50 p-6 rounded-2xl border shadow-sm md:w-[45%] text-left">
+                                <h4 class="font-bold text-blue-900 text-sm">Entrevistas Individuales (Próximos 5 días)</h4>
+                                <p class="text-xs text-slate-500 mt-1">Las entrevistas individuales a las partes afectadas y presuntos implicados se realizarán dentro de los <strong>5 días hábiles</strong> siguientes a la admisión de la documentación para escuchar las versiones.</p>
+                            </div>
+                            <div class="hidden md:block w-[45%]"></div>
+                        </div>
+
+                        <!-- Paso 4 -->
+                        <div class="relative flex flex-col md:flex-row-reverse gap-8 items-center">
+                            <div class="z-10 bg-blue-800 text-white w-10 h-10 rounded-full flex items-center justify-center font-black shrink-0">4</div>
+                            <div class="bg-slate-50 p-6 rounded-2xl border shadow-sm md:w-[45%] text-left">
+                                <h4 class="font-bold text-blue-900 text-sm">Audiencia y Propuesta (Máximo 10 días)</h4>
+                                <p class="text-xs text-slate-500 mt-1">Tras las audiencias de conciliación mutua, el Comité entregará la resolución o propuesta de solución final en un máximo de <strong>10 días hábiles</strong> desde la finalización de las reuniones de mediación.</p>
+                            </div>
+                            <div class="hidden md:block w-[45%]"></div>
+                        </div>
+                    </div>
+
+                    <!-- Decreto 405 de 2025: Acoso Sexual -->
+                    <div class="p-8 bg-red-50 rounded-3xl border border-red-200 text-left space-y-4 shadow-sm">
+                        <h4 class="font-black text-red-900 text-sm flex items-center gap-2"><i data-lucide="alert-octagon"></i> Protocolo de Prevención de Violencia y Acoso Sexual (Decreto 405 de 2025)</h4>
+                        <p class="text-xs text-red-800 leading-relaxed font-medium">
+                            Comfamiliar Risaralda mantiene tolerancia cero con cualquier forma de violencia de género y acoso sexual laboral. De conformidad con las regulaciones de 2025 y consolidadas en este año 2026, el despido de cualquier persona implicada o denunciante durante el trámite de una queja por acoso sexual se presume nulo, generando sanciones inmediatas e indemnizaciones onerosas. Se garantiza la reserva y apoyo psicológico.
+                        </p>
+                    </div>
+                </div>
+                <button onclick="nextStation(6)" class="w-full bg-blue-800 text-white py-5 rounded-[2.5rem] font-black text-2xl hover:bg-black shadow-2xl flex items-center justify-center gap-3 transition-all">Siguiente: Validar Divulgación (Punto 13) <i data-lucide="graduation-cap"></i></button>
+            </section>
+
+            <!-- Estación 6: Test Final de Socialización (Punto 13 del PDF) -->
+            <section id="station-6" class="station hidden fade-in space-y-10">
+                <div class="bg-white p-10 rounded-[3rem] border-4 border-blue-700 shadow-2xl space-y-12">
+                    <div class="text-center space-y-3">
+                        <h2 class="text-5xl font-black text-slate-800 tracking-tighter">Validación de Divulgación</h2>
+                        <p class="text-slate-400 font-bold uppercase text-[10px] tracking-[0.5em]">Obligatorio para la Carpeta del SG-SST (Punto 13)</p>
+                    </div>
+
+                    <div id="quiz-box" class="space-y-10 text-left">
+                        <!-- Q1 -->
+                        <div class="space-y-6">
+                            <p class="text-lg font-black text-slate-800">1. ¿Cuál es el correo oficial y ruta de entrada para radicar una queja ante el Comité en Comfamiliar Risaralda?</p>
+                            <div class="grid gap-3">
+                                <label class="p-5 bg-slate-50 border-2 rounded-2xl flex items-center gap-4 cursor-pointer hover:border-blue-500 transition-all">
+                                    <input type="radio" name="q1" value="a" class="w-5 h-5 text-blue-600">
+                                    <span class="font-bold text-slate-600 text-sm">convivencia@comfamiliar.com</span>
+                                </label>
+                                <label class="p-5 bg-slate-50 border-2 rounded-2xl flex items-center gap-4 cursor-pointer hover:border-blue-500 transition-all">
+                                    <input type="radio" name="q1" value="b" id="correct1" class="w-5 h-5 text-blue-600">
+                                    <span class="font-bold text-slate-600 text-sm">cclaboral@comfamiliar.com</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Q2 -->
+                        <div class="space-y-6">
+                            <p class="text-lg font-black text-slate-800">2. ¿Qué plazo oficial tiene el Comité (CCL) para admitir la documentación e iniciar la investigación formal tras recibir una queja escrita?</p>
+                            <div class="grid gap-3">
+                                <label class="p-5 bg-slate-50 border-2 rounded-2xl flex items-center gap-4 cursor-pointer hover:border-blue-500 transition-all">
+                                    <input type="radio" name="q2" value="a" id="correct2" class="w-5 h-5 text-blue-600">
+                                    <span class="font-bold text-slate-600 text-sm">Hasta 10 días hábiles desde la recepción de la queja escrita.</span>
+                                </label>
+                                <label class="p-5 bg-slate-50 border-2 rounded-2xl flex items-center gap-4 cursor-pointer hover:border-blue-500 transition-all">
+                                    <input type="radio" name="q2" value="b" class="w-5 h-5 text-blue-600">
+                                    <span class="font-bold text-slate-600 text-sm">Inmediatamente a las 24 horas hábiles.</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Q3 -->
+                        <div class="space-y-6">
+                            <p class="text-lg font-black text-slate-800">3. ¿Qué periodo de vigencia tiene el Comité y con qué frecuencia sesiona obligatoriamente de forma ordinaria?</p>
+                            <div class="grid gap-3">
+                                <label class="p-5 bg-slate-50 border-2 rounded-2xl flex items-center gap-4 cursor-pointer hover:border-blue-500 transition-all">
+                                    <input type="radio" name="q3" value="a" class="w-5 h-5 text-blue-600">
+                                    <span class="font-bold text-slate-600 text-sm">Vigencia de 1 año con sesiones de carácter trimestral.</span>
+                                </label>
+                                <label class="p-5 bg-slate-50 border-2 rounded-2xl flex items-center gap-4 cursor-pointer hover:border-blue-500 transition-all">
+                                    <input type="radio" name="q3" value="b" id="correct3" class="w-5 h-5 text-blue-600">
+                                    <span class="font-bold text-slate-600 text-sm">Vigencia de 2 años con sesiones de carácter ordinario mensual.</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="evaluateQuiz()" class="w-full bg-blue-800 text-white py-6 rounded-[2.5rem] font-black text-2xl hover:bg-blue-900 shadow-2xl transition-all">
+                        Finalizar Socialización <i data-lucide="check" class="inline ml-2"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- PANTALLA DE ÉXITO FINAL -->
+            <section id="result-screen" class="hidden fade-in space-y-10 text-center py-20">
+                <div class="relative inline-block">
+                    <div class="w-40 h-40 bg-green-500 text-white rounded-full flex items-center justify-center mx-auto shadow-2xl ring-[20px] ring-green-50">
+                        <i data-lucide="award" class="w-20 h-20"></i>
+                    </div>
+                </div>
+                <div class="space-y-4 max-w-2xl mx-auto px-6">
+                    <h2 class="text-5xl font-black text-slate-800 tracking-tighter">CERTIFICACIÓN COMPLETADA</h2>
+                    <p class="text-xl text-slate-500 font-medium leading-relaxed italic">
+                        Usted ha completado de forma satisfactoria la lectura y validación del Manual de Convivencia Laboral 1-OD-117 de Comfamiliar Risaralda para el período de vigencia 2026.
+                    </p>
+                </div>
+                <div class="flex justify-center gap-4 flex-wrap">
+                    <button onclick="location.reload()" class="bg-slate-200 text-slate-600 px-10 py-4 rounded-3xl font-black hover:bg-slate-300 uppercase text-xs tracking-widest transition-all">Reiniciar</button>
+                    <button onclick="alert('Registro enviado de forma oficial a la carpeta del SG-SST de Comfamiliar.')" class="bg-blue-800 text-white px-10 py-4 rounded-3xl font-black shadow-xl hover:bg-blue-900 uppercase text-xs tracking-widest transition-all">Registrar Evidencia</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer Corporativo -->
+    <footer id="main-footer" class="bg-white border-t py-16 px-6 mt-auto">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-16">
+            <div class="space-y-6">
+                <!-- Logotipo blanco de Comfamiliar sobre fondo azul oscuro en el footer -->
+                <div class="bg-blue-900 p-4 rounded-2xl flex items-center justify-center shadow-lg w-44">
+                    <img src="https://i.imgur.com/yyI6FWO.png" alt="Logo Comfamiliar" class="h-10 w-auto object-contain" onerror="this.onerror=null; this.src='https://placehold.co/100x50/005596/white?text=Comfamiliar';">
+                </div>
+                <p class="text-slate-400 text-[10px] font-bold leading-relaxed uppercase tracking-[0.3em] opacity-80">Manual de Ética y Comportamiento 2026</p>
+            </div>
+            <div class="space-y-4">
+                <h5 class="font-black text-slate-800 uppercase text-[10px] tracking-[0.4em] mb-4">Evidencia y SST</h5>
+                <p class="flex items-center gap-3 text-sm font-bold text-slate-500 italic"><i data-lucide="mail" class="w-4 h-4 text-blue-700"></i> cclaboral@comfamiliar.com</p>
+                <p class="flex items-center gap-3 text-sm font-bold text-slate-500 italic"><i data-lucide="phone" class="w-4 h-4 text-blue-700"></i> Pereira: (606) 3135600</p>
+            </div>
+            <div class="flex flex-col justify-end text-[10px] font-black text-slate-400 uppercase tracking-widest leading-relaxed">
+                <p>© 2026 COMFAMILIAR RISARALDA</p>
+                <p>BIENESTAR PARA NUESTRA GENTE</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Navegación Móvil Colapsable y Deslizable -->
+    <nav id="mobile-nav" class="xl:hidden fixed bottom-6 left-6 right-6 z-[1000] hidden transition-all duration-500 transform translate-y-0">
+        <!-- Botón Pestaña de Control (Esconder / Ver Menú) -->
+        <button onclick="toggleMobileNav()" class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-blue-800 text-white px-4 py-1.5 rounded-full shadow-lg text-[10px] font-black uppercase tracking-wider flex items-center gap-1.5 border border-blue-700 hover:bg-blue-900 transition-colors z-[1001]">
+            <span id="toggle-text">Ocultar Menú</span>
+            <i data-lucide="chevron-down" id="toggle-icon" class="chevron-icon w-3.5 h-3.5"></i>
+        </button>
+        
+        <!-- Cuerpo del Menú de Navegación -->
+        <div class="bg-white/95 backdrop-blur-xl shadow-2xl rounded-[2.5rem] border-2 border-blue-50 flex justify-around items-center p-3">
+            <button onclick="showStation(1)" class="mobile-nav-btn p-5 rounded-full transition-all text-slate-400" id="btn-1"><i data-lucide="home"></i></button>
+            <button onclick="showStation(2)" class="mobile-nav-btn p-5 rounded-full transition-all text-slate-400" id="btn-2"><i data-lucide="alert-triangle"></i></button>
+            <button onclick="showStation(4)" class="mobile-nav-btn p-5 rounded-full transition-all text-slate-400" id="btn-4"><i data-lucide="users"></i></button>
+            <button onclick="showStation(5)" class="mobile-nav-btn p-5 rounded-full transition-all text-slate-400" id="btn-5"><i data-lucide="clipboard-list"></i></button>
+            <button onclick="showStation(6)" class="mobile-nav-btn p-5 rounded-full transition-all text-slate-400" id="btn-6"><i data-lucide="award"></i></button>
+        </div>
+    </nav>
+
+    <script>
+        lucide.createIcons();
+
+        let isMobileNavCollapsed = false;
+
+        // Control del colapso del menú móvil
+        function toggleMobileNav() {
+            const container = document.getElementById('mobile-nav');
+            const text = document.getElementById('toggle-text');
+            const icon = document.getElementById('toggle-icon');
+            
+            isMobileNavCollapsed = !isMobileNavCollapsed;
+            
+            if (isMobileNavCollapsed) {
+                container.classList.add('mobile-nav-collapsed');
+                text.innerText = 'Ver Menú';
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                container.classList.remove('mobile-nav-collapsed');
+                text.innerText = 'Ocultar Menú';
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        function startJourney() {
+            document.getElementById('hero').classList.add('hidden');
+            document.getElementById('journey-container').classList.remove('hidden');
+            document.getElementById('mobile-nav').classList.remove('hidden');
+            updateProgress(1);
+        }
+
+        function showStation(step) {
+            // Si el menú estaba minimizado, lo expandimos al cambiar de estación para comodidad del usuario
+            if (isMobileNavCollapsed) {
+                toggleMobileNav();
+            }
+
+            document.querySelectorAll('.station').forEach(s => s.classList.add('hidden'));
+            document.getElementById('station-' + step).classList.remove('hidden');
+            
+            updateProgress(step);
+            
+            document.querySelectorAll('.mobile-nav-btn').forEach(btn => btn.classList.remove('bg-blue-800', 'text-white', 'shadow-lg'));
+            const activeBtn = document.getElementById('btn-' + step);
+            if(activeBtn) activeBtn.classList.add('bg-blue-800', 'text-white', 'shadow-lg');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function nextStation(step) {
+            showStation(step);
+        }
+
+        function updateProgress(step) {
+            const percentage = (step / 6) * 100;
+            document.getElementById('progress-indicator').style.width = percentage + '%';
+            document.getElementById('step-label').innerText = 'Estación ' + step + ' / 6';
+        }
+
+        function evaluateQuiz() {
+            const q1 = document.getElementById('correct1').checked;
+            const q2 = document.getElementById('correct2').checked;
+            const q3 = document.getElementById('correct3').checked;
+
+            if (q1 && q2 && q3) {
+                document.querySelectorAll('.station').forEach(s => s.classList.add('hidden'));
+                document.getElementById('result-screen').classList.remove('hidden');
+                document.getElementById('progress-indicator').style.width = '100%';
+                document.getElementById('progress-indicator').classList.replace('bg-blue-700', 'bg-green-500');
+                document.getElementById('mobile-nav').classList.add('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                alert("Para certificar el cumplimiento oficial, debe responder correctamente las preguntas de validación basadas en el reglamento oficial.");
+            }
+        }
+    </script>
+</body>
+</html>
